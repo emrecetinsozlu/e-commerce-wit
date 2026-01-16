@@ -1,11 +1,11 @@
 import React from 'react'
-import Header from './Header.jsx';
 
+import Form from '../components/Form.jsx';
 
 function Home() {
   return (
     <div>
-        <Header />
+        
         <section>
             <div className='w-full relative'>
                 <img src=" /hero_image.jpg" alt="" className='w-full object-cover md:h-lvh '/>
@@ -17,6 +17,7 @@ function Home() {
               
             </div>
         </section>
+        <Form mode='login' />
     </div>
   )
 }

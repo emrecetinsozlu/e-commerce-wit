@@ -2,15 +2,23 @@ import React, {useState} from 'react'
 import { Menu, Search, ShoppingCart, X, UserRound,TextAlignJustify } from "lucide-react";
 
 import {Link, NavLink} from 'react-router-dom';  
+import { useSelector } from 'react-redux';
 
 function Header() {
 
-
+  const user = useSelector(state => state.client.user);
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <>
-    <header className='px-8 py-4'>
+    {user && (
+      <div>
+        <h3>Welcome {user.name}</h3>
+      </div>
+    )}
+
+
+    <header className='px-8 py-4 bg-amber-100'>
      
       <div className='flex justify-between items-center'>
         <h3 className='text-2xl font-bold text-[#252B42] m-0'>Bandage</h3>
@@ -39,6 +47,7 @@ function Header() {
         <div className='flex gap-6 '>
           <button>
             <UserRound size={24} />
+
           </button>
           <button>
             <Search size={24}/>
